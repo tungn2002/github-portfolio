@@ -123,14 +123,9 @@
                 <article class="group bg-white border-[3px] border-slate-900 rounded-3xl p-6 sm:p-8 shadow-hard-blue transition-all duration-200 hover:-translate-y-1">
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                         <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 group-hover:text-blue-600 transition-colors">
-                            Cinema Booking Platform
+                            EziTalent — Recruitment Platform
                         </h3>
                         <div class="flex items-center gap-2.5 shrink-0">
-                            <a href="https://cinemabooking.io.vn" target="_blank" rel="noopener noreferrer"
-                               class="inline-flex items-center gap-1 px-3 py-1.5 text-xs sm:text-sm font-bold text-white bg-blue-600 border-2 border-slate-900 rounded-xl shadow-hard-sm hover:bg-blue-700 transition-colors">
-                                <span>Live Demo</span>
-                                <span aria-hidden="true">↗</span>
-                            </a>
                             <a href="https://github.com" target="_blank" rel="noopener noreferrer"
                                class="inline-flex items-center gap-1 px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 bg-amber-300 border-2 border-slate-900 rounded-xl shadow-hard-sm hover:bg-amber-400 transition-colors">
                                 <span>Source Code</span>
@@ -139,36 +134,159 @@
                         </div>
                     </div>
                     <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-5">
-                        Hệ thống đặt vé xem phim trực tuyến hỗ trợ giữ ghế thời gian thực qua WebSocket, xử lý chống tranh chấp đồng thời (concurrency) bằng Redis và tích hợp cổng thanh toán Stripe, PayPal qua Strategy Pattern.
+                        Nền tảng tuyển dụng toàn diện giúp các doanh nghiệp quản lý tin tuyển dụng, website nghề nghiệp riêng và quy trình tiếp nhận hồ sơ ứng viên.
                     </p>
 
-                    <!-- Mục Tính năng & Giải pháp -->
-                    <div class="bg-blue-50/90 border-2 border-blue-600 rounded-2xl p-4 sm:p-5 mb-6">
-                        <h4 class="inline-block px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold uppercase tracking-wider mb-3">
-                            Tính năng & Giải pháp kỹ thuật
-                        </h4>
-                        <ul class="space-y-2 text-sm text-slate-800 font-medium">
-                            <li class="flex items-start gap-2.5">
-                                <span class="text-blue-600 font-black mt-0.5">✦</span>
-                                <span>Đồng bộ trạng thái ghế ngồi thời gian thực (real-time) cho nhiều người dùng cùng lúc bằng WebSocket (STOMP).</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="text-blue-600 font-black mt-0.5">✦</span>
-                                <span>Triển khai khóa phân tán (Distributed Lock) với Redis TTL để ngăn chặn tình trạng đặt trùng ghế (race condition).</span>
-                            </li>
-                            <li class="flex items-start gap-2.5">
-                                <span class="text-blue-600 font-black mt-0.5">✦</span>
-                                <span>Thiết kế luồng thanh toán đa cổng (Stripe, PayPal) linh hoạt bằng Strategy Pattern kèm cơ chế xác thực Webhook.</span>
-                            </li>
-                        </ul>
+                    <!-- Mục Nghiệp vụ & Giải pháp Dynamic Database -->
+                    <div class="bg-blue-50/90 border-2 border-blue-600 rounded-2xl p-4 sm:p-5 mb-6 space-y-4">
+                        <div>
+                            <h4 class="inline-block px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold uppercase tracking-wider mb-2.5">
+                                Nghiệp vụ &amp; Giải pháp: Dynamic Database
+                            </h4>
+                            <ul class="space-y-1.5 text-sm text-slate-800 font-medium">
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-blue-600 font-black mt-0.5">✦</span>
+                                    <span><strong>Nghiệp vụ:</strong> Mỗi tin tuyển dụng có form ứng tuyển khác nhau tùy vào vị trí, công việc. Cho phép nhà tuyển dụng bật/tắt và cấu hình bắt buộc từng trường theo từng JD.</span>
+                                </li>
+                                <li class="flex items-start gap-2.5">
+                                    <span class="text-blue-600 font-black mt-0.5">✦</span>
+                                    <span><strong>Giải pháp:</strong> Thiết kế Dynamic Database theo mô hình EAV tách biệt định nghĩa trường (<code>cv_fields</code>), cấu hình form theo JD (<code>cv_form_details</code>) và giá trị hồ sơ động (<code>cv_apply_details</code>).</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Sơ đồ ERD các bảng CSDL -->
+                        <div class="bg-white border-2 border-slate-900 rounded-2xl p-3 sm:p-4 shadow-hard-sm">
+                            <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-2">
+                                Sơ đồ liên kết bảng CSDL (ERD)
+                            </div>
+                            <svg viewBox="0 0 680 392" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ CSDL Dynamic Form tuyển dụng">
+                                <!-- Đường nối quan hệ -->
+                                <!-- jobs (1) -> cv_form_details (N) -->
+                                <line x1="205" y1="83" x2="245" y2="83" stroke="#0f172a" stroke-width="2" />
+                                <circle cx="209" cy="83" r="3" fill="#2563eb" />
+                                <path d="M 245 77 L 237 83 L 245 89" fill="none" stroke="#0f172a" stroke-width="2" />
+                                <text x="213" y="75" font-size="10" font-weight="800" fill="#2563eb">1</text>
+                                <text x="232" y="75" font-size="10" font-weight="800" fill="#2563eb">N</text>
+
+                                <!-- cv_fields (1) -> cv_form_details (N) -->
+                                <line x1="475" y1="83" x2="435" y2="83" stroke="#0f172a" stroke-width="2" />
+                                <circle cx="471" cy="83" r="3" fill="#2563eb" />
+                                <path d="M 435 77 L 443 83 L 435 89" fill="none" stroke="#0f172a" stroke-width="2" />
+                                <text x="462" y="75" font-size="10" font-weight="800" fill="#2563eb">1</text>
+                                <text x="441" y="75" font-size="10" font-weight="800" fill="#2563eb">N</text>
+
+                                <!-- jobs (1) -> cv_applies (N) -->
+                                <line x1="110" y1="151" x2="110" y2="220" stroke="#0f172a" stroke-width="2" />
+                                <circle cx="110" cy="155" r="3" fill="#2563eb" />
+                                <path d="M 104 220 L 110 212 L 116 220" fill="none" stroke="#0f172a" stroke-width="2" />
+                                <text x="117" y="168" font-size="10" font-weight="800" fill="#2563eb">1</text>
+                                <text x="117" y="212" font-size="10" font-weight="800" fill="#2563eb">N</text>
+                                <rect x="85" y="176" width="50" height="17" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+                                <text x="110" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">job_id</text>
+
+                                <!-- cv_fields (1) -> cv_apply_details (N) -->
+                                <line x1="570" y1="151" x2="570" y2="220" stroke="#0f172a" stroke-width="2" />
+                                <circle cx="570" cy="155" r="3" fill="#2563eb" />
+                                <path d="M 564 220 L 570 212 L 576 220" fill="none" stroke="#0f172a" stroke-width="2" />
+                                <text x="577" y="168" font-size="10" font-weight="800" fill="#2563eb">1</text>
+                                <text x="577" y="212" font-size="10" font-weight="800" fill="#2563eb">N</text>
+                                <rect x="532" y="176" width="76" height="17" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+                                <text x="570" y="188" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">cv_field_id</text>
+
+                                <!-- cv_applies (1) -> cv_apply_details (N) -->
+                                <line x1="205" y1="278" x2="475" y2="278" stroke="#0f172a" stroke-width="2" />
+                                <circle cx="209" cy="278" r="3" fill="#2563eb" />
+                                <path d="M 475 272 L 467 278 L 475 284" fill="none" stroke="#0f172a" stroke-width="2" />
+                                <text x="215" y="270" font-size="10" font-weight="800" fill="#2563eb">1</text>
+                                <text x="459" y="270" font-size="10" font-weight="800" fill="#2563eb">N</text>
+                                <rect x="313" y="269" width="54" height="18" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.2" />
+                                <text x="340" y="281.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1d4ed8">cv_id</text>
+
+                                <!-- Bảng 1: jobs -->
+                                <rect x="18" y="18" width="190" height="136" rx="10" fill="#0f172a" />
+                                <rect x="15" y="15" width="190" height="136" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                                <path d="M 15 25 Q 15 15 25 15 L 195 15 Q 205 15 205 25 L 205 43 L 15 43 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2" />
+                                <text x="110" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">jobs</text>
+                                <rect x="23" y="51" width="22" height="14" rx="3" fill="#fde68a" stroke="#0f172a" stroke-width="1" />
+                                <text x="34" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">PK</text>
+                                <text x="51" y="62" font-size="10.5" font-weight="700" fill="#0f172a">id : uuid</text>
+                                <text x="24" y="82" font-size="10.5" font-weight="600" fill="#334155">owner_id : uuid</text>
+                                <text x="24" y="102" font-size="10.5" font-weight="600" fill="#334155">company_id : uuid</text>
+                                <text x="24" y="122" font-size="10.5" font-weight="600" fill="#334155">title : varchar</text>
+                                <text x="24" y="142" font-size="10.5" font-weight="600" fill="#334155">status / state : varchar</text>
+
+                                <!-- Bảng 2: cv_form_details -->
+                                <rect x="248" y="18" width="190" height="136" rx="10" fill="#0f172a" />
+                                <rect x="245" y="15" width="190" height="136" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                                <path d="M 245 25 Q 245 15 255 15 L 425 15 Q 435 15 435 25 L 435 43 L 245 43 Z" fill="#0284c7" stroke="#0f172a" stroke-width="2" />
+                                <text x="340" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">cv_form_details</text>
+                                <rect x="253" y="51" width="22" height="14" rx="3" fill="#fde68a" stroke="#0f172a" stroke-width="1" />
+                                <text x="264" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">PK</text>
+                                <text x="281" y="62" font-size="10.5" font-weight="700" fill="#0f172a">id : uuid</text>
+                                <rect x="253" y="71" width="22" height="14" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="1" />
+                                <text x="264" y="81" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">FK</text>
+                                <text x="281" y="82" font-size="10.5" font-weight="700" fill="#0369a1">job_id : uuid</text>
+                                <rect x="253" y="91" width="22" height="14" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="1" />
+                                <text x="264" y="101" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">FK</text>
+                                <text x="281" y="102" font-size="10.5" font-weight="700" fill="#0369a1">cv_field_id : uuid</text>
+                                <text x="254" y="122" font-size="10.5" font-weight="600" fill="#334155">is_required : boolean</text>
+                                <text x="254" y="142" font-size="10.5" font-weight="600" fill="#334155">is_display : boolean</text>
+
+                                <!-- Bảng 3: cv_fields -->
+                                <rect x="478" y="18" width="190" height="136" rx="10" fill="#0f172a" />
+                                <rect x="475" y="15" width="190" height="136" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                                <path d="M 475 25 Q 475 15 485 15 L 655 15 Q 665 15 665 25 L 665 43 L 475 43 Z" fill="#4f46e5" stroke="#0f172a" stroke-width="2" />
+                                <text x="570" y="33" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">cv_fields</text>
+                                <rect x="483" y="51" width="22" height="14" rx="3" fill="#fde68a" stroke="#0f172a" stroke-width="1" />
+                                <text x="494" y="61" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">PK</text>
+                                <text x="511" y="62" font-size="10.5" font-weight="700" fill="#0f172a">id : uuid</text>
+                                <text x="484" y="82" font-size="10.5" font-weight="600" fill="#334155">field_name : varchar</text>
+                                <text x="484" y="102" font-size="10.5" font-weight="600" fill="#334155">field_type : enum</text>
+                                <text x="484" y="122" font-size="10.5" font-weight="600" fill="#334155">display_order : int</text>
+                                <text x="484" y="142" font-size="10.5" font-weight="600" fill="#334155">def_required / def_display</text>
+
+                                <!-- Bảng 4: cv_applies -->
+                                <rect x="18" y="223" width="190" height="156" rx="10" fill="#0f172a" />
+                                <rect x="15" y="220" width="190" height="156" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                                <path d="M 15 230 Q 15 220 25 220 L 195 220 Q 205 220 205 230 L 205 248 L 15 248 Z" fill="#2563eb" stroke="#0f172a" stroke-width="2" />
+                                <text x="110" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">cv_applies</text>
+                                <rect x="23" y="256" width="22" height="14" rx="3" fill="#fde68a" stroke="#0f172a" stroke-width="1" />
+                                <text x="34" y="266" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">PK</text>
+                                <text x="51" y="267" font-size="10.5" font-weight="700" fill="#0f172a">id : uuid</text>
+                                <rect x="23" y="276" width="22" height="14" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="1" />
+                                <text x="34" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">FK</text>
+                                <text x="51" y="287" font-size="10.5" font-weight="700" fill="#0369a1">job_id : uuid</text>
+                                <text x="24" y="307" font-size="10.5" font-weight="600" fill="#334155">status : varchar</text>
+                                <text x="24" y="327" font-size="10.5" font-weight="600" fill="#334155">source : varchar</text>
+                                <text x="24" y="347" font-size="10.5" font-weight="600" fill="#334155">is_priority : boolean</text>
+                                <text x="24" y="367" font-size="10.5" font-weight="600" fill="#334155">submitted_at : datetime</text>
+
+                                <!-- Bảng 5: cv_apply_details -->
+                                <rect x="478" y="223" width="190" height="116" rx="10" fill="#0f172a" />
+                                <rect x="475" y="220" width="190" height="116" rx="10" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                                <path d="M 475 230 Q 475 220 485 220 L 655 220 Q 665 220 665 230 L 665 248 L 475 248 Z" fill="#059669" stroke="#0f172a" stroke-width="2" />
+                                <text x="570" y="238" text-anchor="middle" font-size="12" font-weight="800" fill="#ffffff">cv_apply_details</text>
+                                <rect x="483" y="256" width="22" height="14" rx="3" fill="#fde68a" stroke="#0f172a" stroke-width="1" />
+                                <text x="494" y="266" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">PK</text>
+                                <text x="511" y="267" font-size="10.5" font-weight="700" fill="#0f172a">id : uuid</text>
+                                <rect x="483" y="276" width="22" height="14" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="1" />
+                                <text x="494" y="286" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">FK</text>
+                                <text x="511" y="287" font-size="10.5" font-weight="700" fill="#0369a1">cv_id : uuid</text>
+                                <rect x="483" y="296" width="22" height="14" rx="3" fill="#bae6fd" stroke="#0f172a" stroke-width="1" />
+                                <text x="494" y="306" text-anchor="middle" font-size="8.5" font-weight="800" fill="#0f172a">FK</text>
+                                <text x="511" y="307" font-size="10.5" font-weight="700" fill="#0369a1">cv_field_id : uuid</text>
+                                <text x="484" y="327" font-size="10.5" font-weight="600" fill="#334155">value : longtext</text>
+                            </svg>
+                        </div>
                     </div>
 
                     <div class="flex flex-wrap gap-2">
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Java Spring Boot</span>
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-sky-200 text-slate-900 border-2 border-slate-900">MySQL</span>
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-rose-200 text-slate-900 border-2 border-slate-900">Redis</span>
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-indigo-200 text-slate-900 border-2 border-slate-900">ReactJS</span>
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-amber-200 text-slate-900 border-2 border-slate-900">Docker</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-orange-200 text-slate-900 border-2 border-slate-900">Apache Kafka</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-indigo-200 text-slate-900 border-2 border-slate-900">Spring AI</span>
                     </div>
                 </article>
 
