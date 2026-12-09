@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lê Minh Tùng — Backend Developer</title>
+    <!-- Tải Tailwind CSS để tối ưu giao diện hiện đại và responsive -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải font chữ Inter sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'hard': '5px 5px 0px 0px #0f172a',
+                        'hard-sm': '3px 3px 0px 0px #0f172a',
+                        'hard-blue': '6px 6px 0px 0px #2563eb',
+                        'hard-emerald': '6px 6px 0px 0px #059669',
+                        'hard-purple': '6px 6px 0px 0px #7c3aed',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gradient-to-br from-indigo-50 via-sky-50 to-amber-50/70 text-slate-900 font-sans antialiased selection:bg-amber-300 selection:text-slate-950 min-h-screen">
+
+    <!-- Thông báo nổi (Toast Notification) khi sao chép email -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-slate-900 text-white text-sm font-semibold px-5 py-3.5 rounded-2xl border-2 border-emerald-400 shadow-hard-sm transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <svg class="w-5 h-5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path>
+        </svg>
+        <span>Đã sao chép địa chỉ email vào bộ nhớ tạm!</span>
+    </div>
+
+    <!-- Khung chứa chính -->
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-12 sm:py-16">
+        
+        <!-- PHẦN ĐẦU: Tên, Vai trò, Giới thiệu & Liên hệ -->
+        <header class="bg-white border-[3px] border-slate-900 rounded-3xl p-7 sm:p-10 mb-14 shadow-hard relative overflow-hidden">
+            <!-- Dải màu trang trí phía trên khung Header -->
+            <div class="absolute top-0 left-0 right-0 h-2.5 bg-gradient-to-r from-blue-600 via-violet-600 to-amber-400"></div>
+
+            <!-- Huy hiệu vai trò -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-300 border-2 border-slate-900 shadow-hard-sm mb-5 mt-1">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-950">
+                    Backend Developer
+                </span>
+            </div>
+
+            <!-- Tên chính -->
+            <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-950 mb-5">
+                Lê Minh <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Tùng</span>
+            </h1>
+
+            <!-- Đoạn giới thiệu ngắn -->
+            <p class="text-base sm:text-lg text-slate-700 font-medium leading-relaxed max-w-2xl mb-8">
+                Lập trình viên Backend tập trung vào việc thiết kế hệ thống RESTful API, tối ưu hóa cơ sở dữ liệu và triển khai hạ tầng tự động. Đam mê xây dựng các sản phẩm có hiệu năng cao, kiến trúc rõ ràng và dễ bảo trì.
+            </p>
+
+            <!-- Cụm nút Email & Mạng xã hội -->
+            <div class="flex flex-wrap items-center gap-3.5">
+                <!-- Nút gửi Email trực tiếp -->
+                <div class="inline-flex items-center rounded-2xl bg-blue-600 border-2 border-slate-900 shadow-hard-sm overflow-hidden transition-all duration-150 hover:-translate-y-0.5 hover:bg-blue-700">
+                    <a href="mailto:emailcuaban@example.com" 
+                       class="inline-flex items-center gap-2.5 px-4 py-3 text-sm sm:text-base font-bold text-white transition-colors">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="20" height="16" x="2" y="4" rx="2"/>
+                            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+                        </svg>
+                        <span>emailcuaban@example.com</span>
+                    </a>
+                    <!-- Nút sao chép nhanh Email -->
+                    <button type="button" 
+                            onclick="copyEmail('emailcuaban@example.com')" 
+                            title="Sao chép địa chỉ email"
+                            aria-label="Sao chép địa chỉ email"
+                            class="px-3.5 py-3 text-amber-200 hover:text-white hover:bg-blue-800 border-l-2 border-slate-900 transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                            <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Liên kết GitHub -->
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-4 py-3 text-sm sm:text-base font-bold text-slate-900 bg-emerald-300 border-2 border-slate-900 rounded-2xl shadow-hard-sm hover:-translate-y-0.5 hover:bg-emerald-400 transition-all">
+                    <span>GitHub</span>
+                    <span>↗</span>
+                </a>
+
+                <!-- Liên kết LinkedIn -->
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-1.5 px-4 py-3 text-sm sm:text-base font-bold text-slate-900 bg-purple-300 border-2 border-slate-900 rounded-2xl shadow-hard-sm hover:-translate-y-0.5 hover:bg-purple-400 transition-all">
+                    <span>LinkedIn</span>
+                    <span>↗</span>
+                </a>
+            </div>
+        </header>
+
+        <!-- PHẦN SAU: Các dự án tiêu biểu -->
+        <main>
+            <div class="flex items-center justify-between mb-8">
+                <div class="flex items-center gap-3">
+                    <span class="w-3.5 h-8 rounded-lg bg-gradient-to-b from-blue-600 to-indigo-600 border-2 border-slate-900"></span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950">
+                        Dự án tiêu biểu
+                    </h2>
+                </div>
+                <span class="px-3.5 py-1 text-xs font-extrabold text-slate-900 bg-white border-2 border-slate-900 rounded-full shadow-hard-sm uppercase tracking-wider">
+                    03 Dự án
+                </span>
+            </div>
+
+            <!-- Danh sách thẻ dự án -->
+            <div class="space-y-8">
+                
+                <!-- Dự án 1: Tông màu Xanh Dương (Blue) -->
+                <article class="bg-white border-[3px] border-slate-900 rounded-3xl p-6 sm:p-8 shadow-hard-blue transition-transform duration-200 hover:-translate-y-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b-2 border-dashed border-slate-200">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">
+                            Cinema Booking Platform
+                        </h3>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <a href="https://cinemabooking.io.vn" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 text-xs sm:text-sm font-bold text-white bg-blue-600 border-2 border-slate-900 rounded-xl hover:bg-blue-700 transition-colors">
+                                Live Demo ↗
+                            </a>
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 text-xs sm:text-sm font-bold text-slate-900 bg-slate-100 border-2 border-slate-900 rounded-xl hover:bg-slate-200 transition-colors">
+                                Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-5">
+                        Hệ thống đặt vé xem phim trực tuyến hỗ trợ giữ ghế thời gian thực qua WebSocket, xử lý chống tranh chấp đồng thời (concurrency) bằng Redis và tích hợp cổng thanh toán Stripe, PayPal qua Strategy Pattern.
+                    </p>
+                    <!-- Mục Tính năng & Giải pháp -->
+                    <div class="bg-blue-50/90 border-2 border-blue-600 rounded-2xl p-4 sm:p-5 mb-6">
+                        <h4 class="inline-block px-2.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-extrabold uppercase tracking-wider mb-3">
+                            Tính năng & Giải pháp kỹ thuật
+                        </h4>
+                        <ul class="space-y-2 text-sm text-slate-800 font-medium">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-blue-600 font-black mt-0.5">✦</span>
+                                <span>Đồng bộ trạng thái ghế ngồi thời gian thực (real-time) cho nhiều người dùng cùng lúc bằng WebSocket (STOMP).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-blue-600 font-black mt-0.5">✦</span>
+                                <span>Triển khai khóa phân tán (Distributed Lock) với Redis TTL để ngăn chặn tình trạng đặt trùng ghế (race condition).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-blue-600 font-black mt-0.5">✦</span>
+                                <span>Thiết kế luồng thanh toán đa cổng (Stripe, PayPal) linh hoạt bằng Strategy Pattern kèm cơ chế xác thực Webhook.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Java Spring Boot</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-sky-200 text-slate-900 border-2 border-slate-900">MySQL</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-rose-200 text-slate-900 border-2 border-slate-900">Redis</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-indigo-200 text-slate-900 border-2 border-slate-900">ReactJS</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-amber-200 text-slate-900 border-2 border-slate-900">Docker</span>
+                    </div>
+                </article>
+
+                <!-- Dự án 2: Tông màu Xanh Ngọc (Emerald) -->
+                <article class="bg-white border-[3px] border-slate-900 rounded-3xl p-6 sm:p-8 shadow-hard-emerald transition-transform duration-200 hover:-translate-y-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b-2 border-dashed border-slate-200">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">
+                            Hệ thống Thu thập Dữ liệu Tuyển dụng
+                        </h3>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 text-xs sm:text-sm font-bold text-white bg-emerald-600 border-2 border-slate-900 rounded-xl hover:bg-emerald-700 transition-colors">
+                                Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-5">
+                        Pipeline tự động thu thập tin tuyển dụng từ các sitemap lớn, phân tách cấu trúc dữ liệu thông qua hàng đợi bất đồng bộ để phục vụ tìm kiếm ngữ nghĩa bằng Vector Database.
+                    </p>
+                    <!-- Mục Tính năng & Giải pháp -->
+                    <div class="bg-emerald-50/90 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5 mb-6">
+                        <h4 class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold uppercase tracking-wider mb-3">
+                            Tính năng & Giải pháp kỹ thuật
+                        </h4>
+                        <ul class="space-y-2 text-sm text-slate-800 font-medium">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-600 font-black mt-0.5">✦</span>
+                                <span>Tự động bóc tách hàng chục nghìn URL từ XML Sitemap và luân phiên User-Agent/Proxy để vượt qua giới hạn truy cập.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-600 font-black mt-0.5">✦</span>
+                                <span>Tách biệt khâu thu thập (Crawler) và xử lý dữ liệu (Consumer) qua Apache Kafka giúp hệ thống chịu tải cao, không nghẽn cổ chai.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-emerald-600 font-black mt-0.5">✦</span>
+                                <span>Chuẩn hóa dữ liệu thô và tạo Embedding tự động phục vụ tìm kiếm việc làm theo ngữ nghĩa.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-lime-200 text-slate-900 border-2 border-slate-900">Node.js</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-teal-200 text-slate-900 border-2 border-slate-900">Puppeteer</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-orange-200 text-slate-900 border-2 border-slate-900">Apache Kafka</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Spring Boot</span>
+                    </div>
+                </article>
+
+                <!-- Dự án 3: Tông màu Tím (Purple) -->
+                <article class="bg-white border-[3px] border-slate-900 rounded-3xl p-6 sm:p-8 shadow-hard-purple transition-transform duration-200 hover:-translate-y-1">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-4 border-b-2 border-dashed border-slate-200">
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950">
+                            EZAUTO Desktop & SSO System
+                        </h3>
+                        <div class="flex items-center gap-2.5 shrink-0">
+                            <a href="https://github.com" target="_blank" rel="noopener noreferrer"
+                               class="px-3 py-1.5 text-xs sm:text-sm font-bold text-white bg-purple-600 border-2 border-slate-900 rounded-xl hover:bg-purple-700 transition-colors">
+                                Source Code ↗
+                            </a>
+                        </div>
+                    </div>
+                    <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-5">
+                        Ứng dụng desktop tích hợp xác thực tập trung OAuth2 SSO, định danh phần cứng thiết bị và kiểm soát hạn ngạch phiên hoạt động đồng thời qua kết nối WebSocket.
+                    </p>
+                    <!-- Mục Tính năng & Giải pháp -->
+                    <div class="bg-purple-50/90 border-2 border-purple-600 rounded-2xl p-4 sm:p-5 mb-6">
+                        <h4 class="inline-block px-2.5 py-1 rounded-lg bg-purple-600 text-white text-xs font-extrabold uppercase tracking-wider mb-3">
+                            Tính năng & Giải pháp kỹ thuật
+                        </h4>
+                        <ul class="space-y-2 text-sm text-slate-800 font-medium">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-600 font-black mt-0.5">✦</span>
+                                <span>Xây dựng luồng đăng nhập một lần (SSO) bảo mật cho ứng dụng Electron thông qua OAuth2 Authorization Code + PKCE.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-600 font-black mt-0.5">✦</span>
+                                <span>Tạo mã định danh phần cứng duy nhất (Hardware ID) để gắn kết bản quyền phần mềm với từng máy trạm cụ thể.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-purple-600 font-black mt-0.5">✦</span>
+                                <span>Giám sát kết nối Heartbeat qua WebSocket để giới hạn số thiết bị đăng nhập đồng thời và tự động thu hồi phiên vượt quá hạn mức.</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-cyan-200 text-slate-900 border-2 border-slate-900">Electron</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Spring Security</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-fuchsia-200 text-slate-900 border-2 border-slate-900">OAuth2 / JWT</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-amber-200 text-slate-900 border-2 border-slate-900">WebSocket</span>
+                    </div>
+                </article>
+
+            </div>
+        </main>
+
+        <!-- Chân trang -->
+        <footer class="mt-16 py-6 px-6 bg-white border-[3px] border-slate-900 rounded-2xl shadow-hard-sm text-center text-sm font-bold text-slate-800">
+            <p>© 2026 Lê Minh Tùng • Thiết kế nổi bật với HTML & Tailwind CSS</p>
+        </footer>
+
+    </div>
+
+    <script>
+        let toastTimeout;
+
+        // Hàm sao chép địa chỉ email vào bộ nhớ tạm và hiển thị thông báo Toast
+        function copyEmail(emailText) {
+            try {
+                const tempInput = document.createElement('input');
+                tempInput.value = emailText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast();
+            } catch (err) {
+                console.error('Không thể sao chép email:', err);
+            }
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
