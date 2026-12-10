@@ -123,7 +123,7 @@
                 <article class="group bg-white border-[3px] border-slate-900 rounded-3xl p-6 sm:p-8 shadow-hard-blue transition-all duration-200 hover:-translate-y-1">
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                         <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 group-hover:text-blue-600 transition-colors">
-                            EziTalent — Recruitment Platform
+                            Recruitment Platform
                         </h3>
                         <div class="flex items-center gap-2.5 shrink-0">
                             <a href="https://github.com" target="_blank" rel="noopener noreferrer"
@@ -279,13 +279,17 @@
                                 <text x="484" y="327" font-size="10.5" font-weight="600" fill="#334155">value : longtext</text>
                             </svg>
                         </div>
+
+                        <div class="pt-2 border-t-2 border-blue-200/80 text-sm text-slate-800 font-medium flex items-start gap-2.5">
+                            <span class="text-blue-600 font-black mt-0.5">✦</span>
+                            <span><strong>Tính năng khác:</strong> Tích hợp AI hỗ trợ tạo mẫu JD theo yêu cầu.</span>
+                        </div>
                     </div>
 
                     <div class="flex flex-wrap gap-2">
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Java Spring Boot</span>
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-sky-200 text-slate-900 border-2 border-slate-900">MySQL</span>
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-rose-200 text-slate-900 border-2 border-slate-900">Redis</span>
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-orange-200 text-slate-900 border-2 border-slate-900">Apache Kafka</span>
                         <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-indigo-200 text-slate-900 border-2 border-slate-900">Spring AI</span>
                     </div>
                 </article>
@@ -294,7 +298,7 @@
                 <article class="group bg-white border-[3px] border-slate-900 rounded-3xl p-6 sm:p-8 shadow-hard-emerald transition-all duration-200 hover:-translate-y-1">
                     <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3 mb-4">
                         <h3 class="text-xl sm:text-2xl font-extrabold text-slate-950 group-hover:text-emerald-600 transition-colors">
-                            Hệ thống Thu thập Dữ liệu Tuyển dụng
+                            Service Booking Marketplace
                         </h3>
                         <div class="flex items-center gap-2.5 shrink-0">
                             <a href="https://github.com" target="_blank" rel="noopener noreferrer"
@@ -305,35 +309,36 @@
                         </div>
                     </div>
                     <p class="text-slate-700 text-sm sm:text-base font-medium leading-relaxed mb-5">
-                        Pipeline tự động thu thập tin tuyển dụng từ các sitemap lớn, phân tách cấu trúc dữ liệu thông qua hàng đợi bất đồng bộ để phục vụ tìm kiếm ngữ nghĩa bằng Vector Database.
+                        Nền tảng đặt lịch dịch vụ và giữ chỗ theo khung giờ thời gian thực, kết nối khách hàng với nhà cung cấp dịch vụ kèm cơ chế giữ chỗ an toàn khi thanh toán.
                     </p>
 
-                    <!-- Mục Tính năng & Giải pháp -->
+                    <!-- Mục Nghiệp vụ & Giải pháp -->
                     <div class="bg-emerald-50/90 border-2 border-emerald-600 rounded-2xl p-4 sm:p-5 mb-6">
                         <h4 class="inline-block px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-extrabold uppercase tracking-wider mb-3">
-                            Tính năng & Giải pháp kỹ thuật
+                            Nghiệp vụ &amp; Giải pháp kỹ thuật
                         </h4>
                         <ul class="space-y-2 text-sm text-slate-800 font-medium">
                             <li class="flex items-start gap-2.5">
                                 <span class="text-emerald-600 font-black mt-0.5">✦</span>
-                                <span>Tự động bóc tách hàng chục nghìn URL từ XML Sitemap và luân phiên User-Agent/Proxy để vượt qua giới hạn truy cập.</span>
+                                <span><strong>Nghiệp vụ:</strong> Cho phép nhiều người dùng đặt lịch dịch vụ hoặc chọn vị trí/ghế theo khung giờ và giữ chỗ tạm thời trong quá trình xác nhận thanh toán.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-emerald-600 font-black mt-0.5">✦</span>
-                                <span>Tách biệt khâu thu thập (Crawler) và xử lý dữ liệu (Consumer) qua Apache Kafka giúp hệ thống chịu tải cao, không nghẽn cổ chai.</span>
+                                <span><strong>Xử lý Race Condition &amp; Giữ chỗ TTL bằng Redis:</strong> Dùng Redis để chống tranh chấp đồng thời (race condition) và tự động hết hạn giữ chỗ qua TTL, thay thế cho việc khóa trực tiếp tầng CSDL và hạn chế gọi truy vấn dọn dẹp sang SQL bằng Scheduler.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
                                 <span class="text-emerald-600 font-black mt-0.5">✦</span>
-                                <span>Chuẩn hóa dữ liệu thô và tạo Embedding tự động phục vụ tìm kiếm việc làm theo ngữ nghĩa.</span>
+                                <span><strong>Đồng bộ WebSocket thời gian thực:</strong> Cập nhật trạng thái giữ/nhả chỗ tức thì tới các client và tự động phát tín hiệu nhả chỗ khi hết TTL.</span>
                             </li>
                         </ul>
                     </div>
 
                     <div class="flex flex-wrap gap-2">
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-lime-200 text-slate-900 border-2 border-slate-900">Node.js</span>
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-teal-200 text-slate-900 border-2 border-slate-900">Puppeteer</span>
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-orange-200 text-slate-900 border-2 border-slate-900">Apache Kafka</span>
-                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Spring Boot</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-emerald-200 text-slate-900 border-2 border-slate-900">Java (Spring Boot)</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-sky-200 text-slate-900 border-2 border-slate-900">MySQL</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-rose-200 text-slate-900 border-2 border-slate-900">Redis</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-indigo-200 text-slate-900 border-2 border-slate-900">ReactJS</span>
+                        <span class="px-3 py-1 text-xs font-extrabold rounded-xl bg-amber-200 text-slate-900 border-2 border-slate-900">Docker</span>
                     </div>
                 </article>
 
